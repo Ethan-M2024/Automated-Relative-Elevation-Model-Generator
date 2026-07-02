@@ -991,7 +991,9 @@ with col_left:
 
             # Save uploaded files to project folder if provided
             if uploaded_dem:
-                upload_path = os.path.join(project_folder, uploaded_dem.name)
+                # basename() strips path components so a crafted filename
+                # (e.g. "../../etc/x") cannot escape project_folder.
+                upload_path = os.path.join(project_folder, os.path.basename(uploaded_dem.name))
                 # Only save and validate if it's a NEW file
                 if st.session_state.get("uploaded_dem_path") != upload_path:
                     os.makedirs(project_folder, exist_ok=True)
@@ -1011,7 +1013,7 @@ with col_left:
                     st.rerun()
 
             if uploaded_river:
-                upload_path = os.path.join(project_folder, uploaded_river.name)
+                upload_path = os.path.join(project_folder, os.path.basename(uploaded_river.name))
                 # Only save and validate if it's a NEW file
                 if st.session_state.get("uploaded_river_path") != upload_path:
                     os.makedirs(project_folder, exist_ok=True)
